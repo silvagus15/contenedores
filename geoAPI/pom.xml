@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- 1. HERENCIA DEL POM PADRE -->
+    <parent>
+        <groupId>ar.edu.logistica</groupId>
+        <artifactId>logistica-contenedores</artifactId>
+        <version>1.0.0</version> <!-- CORRECCIÓN: Apunta a la versión del POM Raíz -->
+    </parent>
+
+    <artifactId>geoapi</artifactId>
+    <name>geoAPI</name>
+    <description>Microservicio para integración con Google Maps Distance Matrix API.</description>
+    
+    <!-- Las propiedades se eliminan porque ya están en el POM Padre -->
+
+    <dependencies>
+        <!-- Web (Para exponer el endpoint y usar RestClient) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        
+        <!-- Descubrimiento -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+        
+        <!-- Documentación OpenAPI (Versión gestionada por el Padre) -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+        
+        <!-- Jackson Databind (Necesario para parsear el JSON de Google) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        
+        <!-- Utilidad Jackson para fechas/horas -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+
+        <!-- Utilidades (Lombok) -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        
+        <!-- Testing (Estándar, la versión es gestionada por el Padre) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <version>${spring-boot.version}</version>
+            <scope>test</scope>
+        </dependency>
+                 
+    </dependencies>
+    
+    <!-- Se eliminan dependencyManagement y build de aquí, ya que el Padre se encarga -->
+</project>

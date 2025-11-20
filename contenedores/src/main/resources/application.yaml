@@ -1,0 +1,33 @@
+server:
+  port: 8082 # Puerto único para CONTENEDORES
+
+spring:
+  application:
+    name: CONTENEDORES # Nombre lógico para Eureka y Logistica
+
+  # 1. Configuración de la Base de Datos (PostgreSQL)
+  datasource:
+    # Si vas a usar una DB por servicio, el nombre DEBERÍA ser db_contenedores
+    url: jdbc:postgresql://localhost:5432/db_contenedores 
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+    
+  # 2. Configuración de JPA (Hibernate)
+  jpa:
+    hibernate:
+      ddl-auto: update # Crea las tablas (Contenedor) si no existen
+    show-sql: true # Muestra las consultas SQL en consola
+
+  # 3. Configuración de Seguridad JWT
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak-server:9090/realms/contenedores 
+
+# Configuración de Eureka Client
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka # Apunta a tu servidor Eureka

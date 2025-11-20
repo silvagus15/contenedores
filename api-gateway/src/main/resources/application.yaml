@@ -1,0 +1,72 @@
+server:
+  port: 8080 
+
+spring:
+  application:
+    name: API-GATEWAY 
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        # Ruta para Logistica (Lógica central, Rutas, Tramos, Costos)
+        - id: logistica-route
+          uri: lb://LOGISTICA # Usa el nombre lógico definido en Logistica
+          predicates:
+            - Path=/logistica/** # Mapea todas las peticiones /logistica a este servicio
+
+        # Ruta para Contenedores (Gestión de Contenedores y sus datos)
+        - id: contenedores-route
+          uri: lb://CONTENEDORES
+          predicates:
+            - Path=/contenedores/**
+
+        # Ruta para Camiones (Gestión de Camiones y sus capacidades/tarifas)
+        - id: camiones-route
+          uri: lb://CAMIONES
+          predicates:
+            - Path=/camiones/**
+
+        # Ruta para Clientes (Gestión de datos personales del Cliente)
+        - id: clientes-route
+          uri: lb://CLIENTES
+          predicates:
+            - Path=/clientes/**
+
+        # Ruta para GeoAPI (Integración con Google Maps, si se expone directamente o para pruebas)
+        - id: geoapi-route
+          uri: lb://GEOAPI
+          predicates:
+            - Path=/geoapi/**
+
+  # 2. Configuración de Seguridad JWT (Keycloak Resource Server)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # URL que apunta a los metadatos de tu realm en Keycloak
+          issuer-uri: http://localhost:9090/realms/contenedores # Reemplazar con TU_KEYCLOAK_URL si está en Docker
+
+# 3. Configuración de Eureka Client (Descubrimiento)
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka # Apunta a tu Eureka Server
+    fetch-registry: true
+    register-with-eureka: false # El Gateway consulta el registro, no se registra a sí mismo
+
+# 4. Configuración del Token Relayer (Opcional pero útil)
+# Permite que el JWT se propague automáticamente desde el Gateway a los Microservicios
+# Nota: Necesitas la dependencia spring-cloud-security para esto en versiones antiguas,
+# pero en Spring Cloud Gateway moderno a menudo se maneja con filtros de seguridad.
+# spring:
+#   security:
+#     oauth2:
+#       client:
+#         registration:
+#           keycloak:
+#             client-id: gateway-client # Debe coincidir con un cliente en Keycloak
+#             client-secret: secret
+#             authorization-grant-type: client_credentials
